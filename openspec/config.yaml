@@ -1,0 +1,37 @@
+schema: spec-driven
+
+context: |
+  # flutter_framework_base — 基础工具层
+
+  ## 模块定位
+  整个框架的最底层模块，被所有其他模块依赖。API 必须高度稳定，不可引入第三方框架包。
+
+  ## 技术栈
+  - 语言: Dart 3.x（严格 null safety）
+  - 无第三方依赖，仅使用 Dart/Flutter SDK
+
+  ## 核心职责
+  - Result<T> / AppException 基础类型
+  - Dart 扩展方法（String、List、DateTime 等）
+  - 工具类（Logger 接口、EventBus、Debouncer）
+  - 基类（BaseController、BaseWidget、BaseViewModel）
+  - 常量（AppConstants、RegexPatterns）
+
+  ## 关键约定
+  - 所有可能失败的操作返回 Result<T>，不直接 throw
+  - Logger 只定义接口，实现由外部注入
+  - BaseController 强制实现 dispose()
+  - 公共 API 变更必须评估对下游 5 个模块的影响
+
+  ## 代码风格
+  - 使用 sealed class 实现 Result（Dart 3 特性）
+  - const 构造函数优先
+  - 单元测试覆盖率目标 > 80%
+
+rules:
+  proposal:
+    - 必须说明对下游模块的兼容性影响
+    - 必须说明是否为破坏性变更（breaking change）
+  tasks:
+    - 每个 API 变更必须包含对应的单元测试任务
+    - 涉及公共类型变更时，必须列出需更新的下游模块
