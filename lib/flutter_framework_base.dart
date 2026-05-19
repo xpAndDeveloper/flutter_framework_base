@@ -35,3 +35,17 @@ export 'src/constants/regex_patterns.dart';
 export 'src/utils/debouncer.dart';
 export 'src/utils/throttle.dart';
 export 'src/utils/event_bus.dart';
+export 'src/utils/date_util.dart';
+export 'src/utils/decimal_utils.dart';
+export 'src/utils/reg_exp_util.dart';
+export 'src/utils/sp_utils.dart';
+export 'src/utils/password_checker.dart';
+
+// Widget 扩展
+export 'src/extensions/widget_extensions.dart';
+export 'src/extensions/padding_extensions.dart';
+
+// 输入格式化器
+export 'src/formatters/num_length_input_formatter.dart';
+export 'src/formatters/thousand_separator_input_formatter.dart';
+export 'src/formatters/precision_limit_formatter.dart';
