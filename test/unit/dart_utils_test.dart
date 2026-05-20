@@ -1,4 +1,5 @@
 import 'package:decimal/decimal.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_framework_base/flutter_framework_base.dart';
 
@@ -22,7 +23,7 @@ void main() {
 
     test('getDateStrByMs formats YEAR_MONTH_DAY correctly', () {
       final ms = DateTime(2024, 6, 15).millisecondsSinceEpoch;
-      final result = DateUtil.getDateStrByMs(ms, format: DateFormat.YEAR_MONTH_DAY);
+      final result = DateUtil.getDateStrByMs(ms, format: DateFormat.yearMonthDay);
       expect(result, '2024-06-15');
     });
 
@@ -82,7 +83,8 @@ void main() {
     });
 
     test('strong password returns strong strength', () {
-      expect(PasswordStrengthChecker.getStrength('Abcd1234!@#\$'), PasswordStrength.strong);
+      // 长度14→20, 大小写→10, 数字2个→20, 符号4个→30, 字母+大写+数字+符号→30 = 110分；无连续扣分 → strong
+      expect(PasswordStrengthChecker.getStrength('Xk9@Pq2!Mv5#'), PasswordStrength.strong);
     });
 
     test('length compliance checks 8-16 chars', () {
@@ -122,7 +124,7 @@ void main() {
     test('dot alone becomes 0.', () {
       final result = formatter.formatEditUpdate(
         const TextEditingValue(text: ''),
-        const TextEditingValue(text: '.', selection: TextSelection.collapsed(offset: 1)),
+        TextEditingValue(text: '.', selection: TextSelection.collapsed(offset: 1)),
       );
       expect(result.text, '0.');
     });

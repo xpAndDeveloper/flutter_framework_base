@@ -1,12 +1,12 @@
 enum PasswordStrength { weak, medium, strong }
 
 class PasswordStrengthChecker {
-  static final List<String> _keyboardGroups = [
+  static final List<String> _keyboardGroups = <String>{
     '!', '@', '#', r'$', '^', '&', '*', '(', ')',
     '%', '-', '_', '=', '+', '[', ']',
     '{', '}', ';', ':', "'", '"', ',', '<', '>',
     '.', '/', '?', r'\', '|', '~', '`', '€', '£', '￥',
-  ].toSet().toList();
+  }.toList();
 
   static final List<String> _weakPasswords = ['password', 'admin', 'welcome', 'letmein', 'iloveyou', 'monkey', 'dragon'];
   static final List<String> _keyboardPatterns = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
@@ -62,11 +62,11 @@ class PasswordStrengthChecker {
   }
 
   static bool isValidPassword(String password) =>
-      lengthCompliance(password) && azCompliance(password) && AZCompliance(password) && numCompliance(password);
+      lengthCompliance(password) && azCompliance(password) && azUpperCompliance(password) && numCompliance(password);
 
   static bool lengthCompliance(String password) => password.length >= 8 && password.length <= 16;
   static bool azCompliance(String password) => RegExp(r'[a-z]').hasMatch(password);
-  static bool AZCompliance(String password) => RegExp(r'[A-Z]').hasMatch(password);
+  static bool azUpperCompliance(String password) => RegExp(r'[A-Z]').hasMatch(password);
   static bool numCompliance(String password) => RegExp(r'\d').hasMatch(password);
 
   static int _countSymbols(String password) =>

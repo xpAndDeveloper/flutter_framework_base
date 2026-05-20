@@ -1,23 +1,23 @@
 enum DateFormat {
-  DEFAULT,
-  NORMAL,
-  YEAR_MONTH_DAY_HOUR_MINUTE,
-  YEAR_MONTH_DAY,
-  YEAR_MONTH,
-  YEAR,
-  MONTH_DAY,
-  MONTH_DAY_HOUR_MINUTE,
-  HOUR_MINUTE_SECOND,
-  HOUR_MINUTE,
-  ZH_DEFAULT,
-  ZH_NORMAL,
-  ZH_YEAR_MONTH_DAY_HOUR_MINUTE,
-  ZH_YEAR_MONTH_DAY,
-  ZH_YEAR_MONTH,
-  ZH_MONTH_DAY,
-  ZH_MONTH_DAY_HOUR_MINUTE,
-  ZH_HOUR_MINUTE_SECOND,
-  ZH_HOUR_MINUTE,
+  defaultFormat,
+  normal,
+  yearMonthDayHourMinute,
+  yearMonthDay,
+  yearMonth,
+  year,
+  monthDay,
+  monthDayHourMinute,
+  hourMinuteSecond,
+  hourMinute,
+  zhDefault,
+  zhNormal,
+  zhYearMonthDayHourMinute,
+  zhYearMonthDay,
+  zhYearMonth,
+  zhMonthDay,
+  zhMonthDayHourMinute,
+  zhHourMinuteSecond,
+  zhHourMinute,
 }
 
 const Map<int, int> _monthDay = {
@@ -40,19 +40,19 @@ class DateUtil {
 
   static String? getNowDateStr() => getDateStrByDateTime(DateTime.now());
 
-  static String? getDateStrByTimeStr(String dateStr, {DateFormat format = DateFormat.NORMAL, String? dateSeparate, String? timeSeparate}) {
+  static String? getDateStrByTimeStr(String dateStr, {DateFormat format = DateFormat.normal, String? dateSeparate, String? timeSeparate}) {
     final dt = getDateTime(dateStr);
     if (dt == null) return null;
     return getDateStrByDateTime(dt, format: format, dateSeparate: dateSeparate, timeSeparate: timeSeparate);
   }
 
-  static String? getDateStrByMs(int milliseconds, {DateFormat format = DateFormat.NORMAL, String? dateSeparate, String? timeSeparate}) {
+  static String? getDateStrByMs(int milliseconds, {DateFormat format = DateFormat.normal, String? dateSeparate, String? timeSeparate}) {
     if (milliseconds == 0) return '--';
     final dateTime = getDateTimeByMs(milliseconds);
     return getDateStrByDateTime(dateTime, format: format, dateSeparate: dateSeparate, timeSeparate: timeSeparate);
   }
 
-  static String? getDateStrByDateTime(DateTime? dateTime, {DateFormat format = DateFormat.NORMAL, String? dateSeparate, String? timeSeparate}) {
+  static String? getDateStrByDateTime(DateTime? dateTime, {DateFormat format = DateFormat.normal, String? dateSeparate, String? timeSeparate}) {
     if (dateTime == null) return null;
     String dateStr = dateTime.toString();
     if (isZHFormat(format)) {
@@ -66,21 +66,21 @@ class DateUtil {
   static String formatZHDateTime(String time, DateFormat format, String? timeSeparate) {
     time = _convertToZHDateTimeString(time, timeSeparate);
     switch (format) {
-      case DateFormat.ZH_NORMAL:
+      case DateFormat.zhNormal:
         time = time.substring(0, 'yyyy年MM月dd日 HH时mm分ss秒'.length - (timeSeparate == null || timeSeparate.isEmpty ? 0 : 1));
-      case DateFormat.ZH_YEAR_MONTH_DAY_HOUR_MINUTE:
+      case DateFormat.zhYearMonthDayHourMinute:
         time = time.substring(0, 'yyyy年MM月dd日 HH时mm分'.length - (timeSeparate == null || timeSeparate.isEmpty ? 0 : 1));
-      case DateFormat.ZH_YEAR_MONTH_DAY:
+      case DateFormat.zhYearMonthDay:
         time = time.substring(0, 'yyyy年MM月dd日'.length);
-      case DateFormat.ZH_YEAR_MONTH:
+      case DateFormat.zhYearMonth:
         time = time.substring(0, 'yyyy年MM月'.length);
-      case DateFormat.ZH_MONTH_DAY:
+      case DateFormat.zhMonthDay:
         time = time.substring('yyyy年'.length, 'yyyy年MM月dd日'.length);
-      case DateFormat.ZH_MONTH_DAY_HOUR_MINUTE:
+      case DateFormat.zhMonthDayHourMinute:
         time = time.substring('yyyy年'.length, 'yyyy年MM月dd日 HH时mm分'.length - (timeSeparate == null || timeSeparate.isEmpty ? 0 : 1));
-      case DateFormat.ZH_HOUR_MINUTE_SECOND:
+      case DateFormat.zhHourMinuteSecond:
         time = time.substring('yyyy年MM月dd日 '.length, 'yyyy年MM月dd日 HH时mm分ss秒'.length - (timeSeparate == null || timeSeparate.isEmpty ? 0 : 1));
-      case DateFormat.ZH_HOUR_MINUTE:
+      case DateFormat.zhHourMinute:
         time = time.substring('yyyy年MM月dd日 '.length, 'yyyy年MM月dd日 HH时mm分'.length - (timeSeparate == null || timeSeparate.isEmpty ? 0 : 1));
       default:
         break;
@@ -90,23 +90,23 @@ class DateUtil {
 
   static String formatDateTime(String time, DateFormat format, String? dateSeparate, String? timeSeparate) {
     switch (format) {
-      case DateFormat.NORMAL:
+      case DateFormat.normal:
         time = time.substring(0, 'yyyy-MM-dd HH:mm:ss'.length);
-      case DateFormat.YEAR_MONTH_DAY_HOUR_MINUTE:
+      case DateFormat.yearMonthDayHourMinute:
         time = time.substring(0, 'yyyy-MM-dd HH:mm'.length);
-      case DateFormat.YEAR_MONTH_DAY:
+      case DateFormat.yearMonthDay:
         time = time.substring(0, 'yyyy-MM-dd'.length);
-      case DateFormat.YEAR_MONTH:
+      case DateFormat.yearMonth:
         time = time.substring(0, 'yyyy-MM'.length);
-      case DateFormat.YEAR:
+      case DateFormat.year:
         time = time.substring(0, 'yyyy'.length);
-      case DateFormat.MONTH_DAY:
+      case DateFormat.monthDay:
         time = time.substring('yyyy-'.length, 'yyyy-MM-dd'.length);
-      case DateFormat.MONTH_DAY_HOUR_MINUTE:
+      case DateFormat.monthDayHourMinute:
         time = time.substring('yyyy-'.length, 'yyyy-MM-dd HH:mm'.length);
-      case DateFormat.HOUR_MINUTE_SECOND:
+      case DateFormat.hourMinuteSecond:
         time = time.substring('yyyy-MM-dd '.length, 'yyyy-MM-dd HH:mm:ss'.length);
-      case DateFormat.HOUR_MINUTE:
+      case DateFormat.hourMinute:
         time = time.substring('yyyy-MM-dd '.length, 'yyyy-MM-dd HH:mm'.length);
       default:
         break;
@@ -115,15 +115,15 @@ class DateUtil {
   }
 
   static bool isZHFormat(DateFormat format) {
-    return format == DateFormat.ZH_DEFAULT ||
-        format == DateFormat.ZH_NORMAL ||
-        format == DateFormat.ZH_YEAR_MONTH_DAY_HOUR_MINUTE ||
-        format == DateFormat.ZH_YEAR_MONTH_DAY ||
-        format == DateFormat.ZH_YEAR_MONTH ||
-        format == DateFormat.ZH_MONTH_DAY ||
-        format == DateFormat.ZH_MONTH_DAY_HOUR_MINUTE ||
-        format == DateFormat.ZH_HOUR_MINUTE_SECOND ||
-        format == DateFormat.ZH_HOUR_MINUTE;
+    return format == DateFormat.zhDefault ||
+        format == DateFormat.zhNormal ||
+        format == DateFormat.zhYearMonthDayHourMinute ||
+        format == DateFormat.zhYearMonthDay ||
+        format == DateFormat.zhYearMonth ||
+        format == DateFormat.zhMonthDay ||
+        format == DateFormat.zhMonthDayHourMinute ||
+        format == DateFormat.zhHourMinuteSecond ||
+        format == DateFormat.zhHourMinute;
   }
 
   static String _convertToZHDateTimeString(String time, String? timeSeparate) {
@@ -134,7 +134,7 @@ class DateUtil {
       time = time.replaceFirst(':', '时');
       time = time.replaceFirst(':', '分');
       time = time.replaceFirst('.', '秒');
-      time = '${time}毫秒';
+      time = '$time毫秒';
     } else {
       time = time.replaceAll(':', timeSeparate);
     }
@@ -219,10 +219,10 @@ class DateUtil {
     return '${two(duration.inHours)}:${two(duration.inMinutes.remainder(60))}:${two(duration.inSeconds.remainder(60))}';
   }
 
-  static const num ONE_MINUTE = 60000;
-  static const num ONE_HOUR = 3600000;
-  static const num ONE_DAY = 86400000;
-  static const num ONE_WEEK = 604800000;
+  static const num oneMinute = 60000;
+  static const num oneHour = 3600000;
+  static const num oneDay = 86400000;
+  static const num oneWeek = 604800000;
 
   /// [labels] 可注入本地化文字，key: secondAgo/minuteAgo/hourAgo/yesterday/dayAgo/monthAgo/yearAgo
   static String timeAgo(
@@ -238,24 +238,24 @@ class DateUtil {
     },
   }) {
     final num delta = DateTime.now().millisecondsSinceEpoch - milliseconds;
-    if (delta < 1 * ONE_MINUTE) {
+    if (delta < 1 * oneMinute) {
       final s = (delta / 1000).floor();
       return '${s <= 0 ? 1 : s}${labels['secondAgo']}';
     }
-    if (delta < 60 * ONE_MINUTE) {
+    if (delta < 60 * oneMinute) {
       final m = (delta / 1000 / 60).floor();
       return '${m <= 0 ? 1 : m}${labels['minuteAgo']}';
     }
-    if (delta < 24 * ONE_HOUR) {
+    if (delta < 24 * oneHour) {
       final h = (delta / 1000 / 60 / 60).floor();
       return '${h <= 0 ? 1 : h}${labels['hourAgo']}';
     }
-    if (delta < 48 * ONE_HOUR) return labels['yesterday']!;
-    if (delta < 30 * ONE_DAY) {
+    if (delta < 48 * oneHour) return labels['yesterday']!;
+    if (delta < 30 * oneDay) {
       final d = (delta / 1000 / 60 / 60 / 24).floor();
       return '${d <= 0 ? 1 : d}${labels['dayAgo']}';
     }
-    if (delta < 12 * 4 * ONE_WEEK) {
+    if (delta < 12 * 4 * oneWeek) {
       final mo = (delta / 1000 / 60 / 60 / 24 / 30).floor();
       return '${mo <= 0 ? 1 : mo}${labels['monthAgo']}';
     }
@@ -271,7 +271,7 @@ class DateUtil {
     if (yearAndMonthAndDayIsEqual(newDate, oldDate)) return labels['today']!;
     final dayDate = newDate.subtract(const Duration(days: 1));
     if (yearAndMonthAndDayIsEqual(dayDate, oldDate)) return labels['yesterday']!;
-    if (yearIsEqual(dayDate, oldDate)) return getDateStrByMs(oldDate.millisecondsSinceEpoch, format: DateFormat.MONTH_DAY) ?? '';
-    return getDateStrByMs(oldDate.millisecondsSinceEpoch, format: DateFormat.YEAR_MONTH_DAY) ?? '';
+    if (yearIsEqual(dayDate, oldDate)) return getDateStrByMs(oldDate.millisecondsSinceEpoch, format: DateFormat.monthDay) ?? '';
+    return getDateStrByMs(oldDate.millisecondsSinceEpoch, format: DateFormat.yearMonthDay) ?? '';
   }
 }

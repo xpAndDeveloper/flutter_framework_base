@@ -1,6 +1,7 @@
 name: flutter_framework_base
-description: "A new Flutter package project."
-version: 0.0.1
+description: "Base layer: Result type, AppException, Logger, extensions, and shared utilities."
+version: 1.0.0
+publish_to: 'none'
 homepage:
 
 environment:
