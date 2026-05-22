@@ -1,6 +1,6 @@
 name: flutter_framework_base
 description: "Base layer: Result type, AppException, Logger, extensions, and shared utilities."
-version: 1.0.0
+version: 1.0.1
 publish_to: 'none'
 homepage:
 
