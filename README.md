@@ -2,6 +2,16 @@
 
 Flutter 框架体系的**最底层基础设施**包。所有其他框架模块均依赖本包，本包不依赖任何其他框架模块。
 
+## 接入
+
+```yaml
+dependencies:
+  flutter_framework_base:
+    git:
+      url: git@kong:xpAndDeveloper/flutter_framework_base.git
+      ref: v1.0.0
+```
+
 ---
 
 ## 模块定位
