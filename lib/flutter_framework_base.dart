@@ -52,3 +52,6 @@ export 'src/extensions/padding_extensions.dart';
 export 'src/formatters/num_length_input_formatter.dart';
 export 'src/formatters/thousand_separator_input_formatter.dart';
 export 'src/formatters/precision_limit_formatter.dart';
+
+// 格式化工具
+export 'src/formatters/currency_formatter.dart';
